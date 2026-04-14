@@ -1,7 +1,7 @@
 import Image from "next/image";
-import callpng from '../../../assets/call.png'
-import textpng from '../../../assets/text.png'
-import videopng from '../../../assets/video.png'
+import callpng from "../../../assets/call.png";
+import textpng from "../../../assets/text.png";
+import videopng from "../../../assets/video.png";
 
 const FriendsDetails = async ({ params }) => {
   const { friendId } = await params;
@@ -16,6 +16,12 @@ const FriendsDetails = async ({ params }) => {
   if (!friend) {
     return <h1>Friend not found</h1>;
   }
+  const getStatusColor = (status) => {
+    if (status === "overdue") return "bg-[#EF4444] text-white";
+    if (status === "almost due") return "bg-[#EFAD44] text-white";
+    if (status === "on-track") return "bg-[#244D3F] text-white";
+    return "bg-blue-200 text-blue-800";
+  };
 
   return (
     <div className=" border-gray-400 my-7 w-10/12 mx-auto grid grid-cols-2 gap-3">
@@ -29,7 +35,11 @@ const FriendsDetails = async ({ params }) => {
             height={100}
           />
           <h3 className="text-xl font-bold">{friend.name}</h3>
-          <p>{friend.status}</p>
+          <p
+            className={`px-3 py-1 mt-3 rounded-full inline-block ${getStatusColor(friend.status)}`}
+          >
+            {friend.status}
+          </p>
           <p className="bg-emerald-200 rounded-full">{friend.tags}</p>
           <p className="text-gray-400">{friend.bio}</p>
           <p className="text-gray-400">{friend.email}</p>
@@ -54,29 +64,37 @@ const FriendsDetails = async ({ params }) => {
             <h2 className="font-bold text-xl text-[#244D3F]">Feb 27, 2026</h2>
             <p>Next Due</p>
           </div>
-          
         </div>
         <div className="flex justify-between items-center  shadow-2xl rounded-2xl p-5">
-            <div>
-                <p className="text-emerald-600">Relationship Goal</p>
-                <p>Connect every <span className="font-bold text-emerald-900">30 days</span> </p>
-            </div>
-            <button className="btn shadow-2xl">Edit</button>
+          <div>
+            <p className="text-emerald-600">Relationship Goal</p>
+            <p>
+              Connect every{" "}
+              <span className="font-bold text-emerald-900">30 days</span>{" "}
+            </p>
+          </div>
+          <button className="btn shadow-2xl">Edit</button>
         </div>
-            <p className="text-emerald-600">Quick Check-In</p>
+        <p className="text-emerald-600">Quick Check-In</p>
         <div className=" flex justify-between items-center rounded-2xl shadow-2xl">
-            <div className="shadow-2xl btn   rounded-2xl font-bold border border-gray-300 py-9">
-                <li><Image src={callpng} alt="Call" width={30} height={20} /></li>
-                <p>Call</p>
-            </div>
-            <div className="shadow-2xl btn  rounded-2xl font-bold border border-gray-300 py-9">
-                <li><Image src={textpng} alt="Call" width={30} height={20} /></li>
-                <p>Text</p>
-            </div>
-            <div className="shadow-2xl  btn rounded-2xl font-bold border border-gray-300 py-9">
-                <li><Image src={videopng} alt="Call" width={30} height={20} /></li>
-                <p>Video</p>
-            </div>
+          <div className="shadow-2xl btn   rounded-2xl font-bold border border-gray-300 py-9">
+            <li>
+              <Image src={callpng} alt="Call" width={30} height={20} />
+            </li>
+            <p>Call</p>
+          </div>
+          <div className="shadow-2xl btn  rounded-2xl font-bold border border-gray-300 py-9">
+            <li>
+              <Image src={textpng} alt="Call" width={30} height={20} />
+            </li>
+            <p>Text</p>
+          </div>
+          <div className="shadow-2xl  btn rounded-2xl font-bold border border-gray-300 py-9">
+            <li>
+              <Image src={videopng} alt="Call" width={30} height={20} />
+            </li>
+            <p>Video</p>
+          </div>
         </div>
       </div>
     </div>

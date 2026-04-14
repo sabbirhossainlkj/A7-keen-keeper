@@ -3,7 +3,7 @@ import { FaPlus } from "react-icons/fa";
 
 const Bannar = () => {
   return (
-    <div className="my-14 w-10/12 mx-auto text-center space-y-5">
+    <div className="my-12 w-10/12 mx-auto text-center space-y-5">
       <h1 className="font-bold text-4xl">Friends to keep close in your life</h1>
       <p>
         Your personal shelf of meaningful connections. Browse, tend, and nurture <br />
